@@ -12,7 +12,7 @@ class Solution {
                 return mid;
             }
 
-            // Left half is sorted
+            
             if (nums[left] <= nums[mid]) {
 
                 if (nums[left] <= target && target < nums[mid]) {
@@ -23,7 +23,7 @@ class Solution {
 
             }
 
-            // Right half is sorted
+            
             else {
 
                 if (nums[mid] < target && target <= nums[right]) {
