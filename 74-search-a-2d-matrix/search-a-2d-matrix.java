@@ -8,9 +8,7 @@ class Solution {
 
        while(start<=end){
         int mid=start+(end-start)/2;
-        int row=mid/l;
-        int col=mid%l;
-        int val=matrix[row][col];
+        int val=matrix[mid/l][mid%l];
         if(val==target){
             return true;
         }
