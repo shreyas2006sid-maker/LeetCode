@@ -7,11 +7,11 @@ class Solution {
             if((long)mid*mid==num){
                 return true;
             }
-            else if((long)mid*mid>num){
-                r=mid-1;
+            else if((long)mid*mid<num){
+                l=mid+1;
             }
             else{
-                l=mid+1;
+                r=mid-1;
             }
         }
         return false;
