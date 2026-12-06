@@ -6,9 +6,9 @@ class Solution {
             if(map.containsKey(comp)){
                 return new int[]{map.get(comp),i+1};
             }
-            else{
-                map.put(numbers[i],i+1);
-            }
+            
+            map.put(numbers[i],i+1);
+            
         }
         return null;
     }
