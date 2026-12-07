@@ -1,17 +1,17 @@
 class Solution {
     Boolean validOrNot(int []arr,int mid,int m,int k){
-        int count=0,noOfBoq=0;
+        int count=0,streak=0;
 
         for(int i=0;i<arr.length;i++){
             if(arr[i]<=mid){
                 count++;
             }else{
-                noOfBoq+=(count/k);
+                streak+=(count/k);
                 count=0;
             }
         }
-        noOfBoq+=(count/k);
-        return noOfBoq>=m;
+        streak+=(count/k);
+        return streak>=m;
     }
     public int minDays(int[] bloomDay, int m, int k) {
         int l=1,mid=0,n=bloomDay.length;
