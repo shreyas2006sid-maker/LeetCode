@@ -17,16 +17,17 @@ class Solution {
     }
 
     private boolean canMake(int[] bloomDay, int day, int m, int k) {
-        int bouquets = 0, run = 0;
+        int bouquets = 0, streak = 0;
         for (int d : bloomDay) {
             if (d <= day) {
-                if (++run == k) {
+                streak++;
+                if (streak == k) {
                     bouquets++;
-                    run = 0;
+                    streak = 0;
                     if (bouquets == m) return true;
                 }
             } else {
-                run = 0;
+                streak = 0;
             }
         }
         return false;
