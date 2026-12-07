@@ -24,7 +24,7 @@ class Solution {
     private int cal(int[] nums,int mid){
             int sum=0;
             for(int num:nums){
-                sum+=(num+mid-1)/mid;
+                sum+=(int)(Math.ceil((double)num/mid));
             }
             return sum;
         }
