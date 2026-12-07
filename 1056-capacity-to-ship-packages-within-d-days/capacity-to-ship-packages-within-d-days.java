@@ -6,7 +6,7 @@ class Solution {
             l=Math.max(l,weight);
             r+=weight;
         }
-        int res=r;
+      
         while(l<r){
             int mid=l+(r-l)/2;
             int d=col(weights,mid);
