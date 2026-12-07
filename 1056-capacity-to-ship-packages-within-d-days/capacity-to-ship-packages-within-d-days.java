@@ -25,12 +25,12 @@ class Solution {
         int days=1;
         int w=0;
         for(int weight:weights){
-            if(w+weight<=mid){
-                w=w+weight;
-            }
-            else{
+            if(w+weight>mid){
                 days++;
                 w=weight;
+            }
+            else{
+               w=w+weight;
             }
         }
         return days;
