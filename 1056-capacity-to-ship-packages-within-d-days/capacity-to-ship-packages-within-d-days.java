@@ -27,11 +27,9 @@ class Solution {
         for(int weight:weights){
             if(w+weight>mid){
                 days++;
-                w=weight;
+                w=0;
             }
-            else{
-               w=w+weight;
-            }
+            w=w+weight;
         }
         return days;
     }
