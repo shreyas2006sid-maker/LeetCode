@@ -24,11 +24,12 @@ class Solution {
         int s=0;
         int c=1;
         for(int num:nums){
-            s+=num;
-            if(s>m){
+            
+            if(s+num>m){
                 c++;
-                s=num;
+                s=0;
             }
+            s+=num;
             if(c>k)return false;
         }
         return true;
