@@ -16,10 +16,10 @@ class Solution {
         return lo;
     }
 
-    private boolean canMake(int[] bloomDay, int day, int m, int k) {
+    private boolean canMake(int[] bloomDay, int mid, int m, int k) {
         int bouquets = 0, streak = 0;
         for (int d : bloomDay) {
-            if (d <= day) {
+            if (d <= mid) {
                 streak++;
                 if (streak == k) {
                     bouquets++;
