@@ -1,14 +1,16 @@
+
 class Solution {
     public int numberOfSubarrays(int[] nums, int k) {
-        int cur = 0, ans = 0;
-        Map<Integer, Integer> map = new HashMap<>();
-        map.put(0, 1);
-        for (int i = 0; i < nums.length; i++) {
-            cur += nums[i] % 2 == 1 ? 1 : 0;
-            map.put(cur, map.getOrDefault(cur, 0) + 1);
-            ans += map.getOrDefault(cur - k, 0);
-        }
-        return ans;
+      int[] ans=new int[nums.length+1];
+      ans[0]=1;
+      int odd=0;
+      int res=0;
+      for(int i=0;i<nums.length;i++){
+       odd+=nums[i]&1;
+       if(odd>=k)res+=ans[odd-k];
+       ans[odd]++;
+      }
+      return res;
 
     }
 }
