@@ -1,17 +1,16 @@
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
-        int t=0;
         int s=0;
-        int n=cardPoints.length;
-        for(int i=0;i<n;i++){
-            t+=cardPoints[i];
+        int t=0;
+        for(int c:cardPoints){
+            t+=c;
         }
-        int window=n-k;
-        for(int i=0;i<n-k;i++){
+        int window=cardPoints.length-k;
+        for(int i=0;i<window;i++){
             s+=cardPoints[i];
         }
         int minsum=s;
-        for(int i=window;i<n;i++){
+        for(int i=window;i<cardPoints.length;i++){
             s=s-cardPoints[i-window]+cardPoints[i];
             if(s<minsum){
                 minsum=s;
