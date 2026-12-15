@@ -1,34 +1,30 @@
-public class Solution {
+import java.util.TreeMap;
+
+class Solution {
     public boolean isNStraightHand(int[] hand, int groupSize) {
-     
         if (hand.length % groupSize != 0) {
             return false;
         }
 
-    
-        Map<Integer, Integer> count = new HashMap<>();
+        TreeMap<Integer, Integer> map = new TreeMap<>();
         for (int card : hand) {
-            count.put(card, count.getOrDefault(card, 0) + 1);
+            map.merge(card, 1, Integer::sum);
         }
 
-        
-        int[] sortedKeys = new int[count.size()];
-        int index = 0;
-        for (int key : count.keySet()) {
-            sortedKeys[index++] = key;
-        }
-        Arrays.sort(sortedKeys);
+        while (!map.isEmpty()) {
+            int start = map.firstKey();
+            int count = map.get(start);
 
-        
-        for (int key : sortedKeys) {
-            if (count.get(key) > 0) {  
-                int startCount = count.get(key);
-                
-                for (int i = key; i < key + groupSize; i++) {
-                    if (count.getOrDefault(i, 0) < startCount) {
-                        return false;
-                    }
-                    count.put(i, count.get(i) - startCount);
+            for (int i = start; i < start + groupSize; i++) {
+                Integer freq = map.get(i);
+                if (freq == null || freq < count) {
+                    return false;
+                }
+
+                if (freq == count) {
+                    map.remove(i);
+                } else {
+                    map.put(i, freq - count);
                 }
             }
         }
