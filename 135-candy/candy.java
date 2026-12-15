@@ -17,6 +17,7 @@ class Solution {
         for(int i=0;i<candi.length;i++){
             s+=candi[i];
         }
+        System.gc();
         return s;
     }
 }
