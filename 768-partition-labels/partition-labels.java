@@ -10,7 +10,7 @@ class Solution {
        for(int i=0;i<s.length();i++){
         end=Math.max(end,last[s.charAt(i)-'a']);
         if(end==i){
-            ans.add(end-start+1);
+            ans.add(i-start+1);
             start=end+1;
 
         }
