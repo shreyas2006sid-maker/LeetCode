@@ -12,10 +12,6 @@ class ListNode {
 
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        
-        
-        // code here
-       
         int carry=0;
         ListNode dummy=new ListNode(0);
         ListNode temp=dummy;
