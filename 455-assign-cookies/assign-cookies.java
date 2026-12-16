@@ -3,12 +3,12 @@ class Solution {
         Arrays.sort(g);
         Arrays.sort(s);
         int i=0,j=0;
-        while(i<s.length && j<g.length){
-            if(g[j]<=s[i]){
-                j++;
+        while(j<s.length && i<g.length){
+            if(s[j]>=g[i]){
+                i++;
             }
-            i++;
+            j++;
         }
-        return j;
+        return i;
     }
 }
