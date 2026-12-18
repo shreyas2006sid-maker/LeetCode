@@ -1,41 +1,34 @@
-import java.util.*;
+
 class MyQueue {
-    Stack<Integer> stack1=new Stack<>();
-    Stack<Integer> stack2=new Stack<>();
-    
+
+    Stack<Integer> st1;
+    Stack<Integer> st2;
+
+    public MyQueue() {
+        st1 = new Stack<>();
+        st2 = new Stack<>();
+    }
+
     public void push(int x) {
-       while(!stack1.isEmpty()){
-        stack2.push(stack1.pop());
-       }
-       stack1.push(x);
-       while(!stack2.isEmpty()){
-        stack1.push(stack2.pop());
-       }
-        
+        st1.push(x);
     }
-    
+
     public int pop() {
-        if(stack1.isEmpty()){
-            return -1;
-        }
-        return stack1.pop();
-      
+        peek();
+        return st2.pop();
     }
-    
+
     public int peek() {
-      return stack1.peek();
+        if (st2.isEmpty()) {
+            while (!st1.isEmpty()) {
+                st2.push(st1.pop());
+            }
+        }
+
+        return st2.peek();
     }
-    
+
     public boolean empty() {
-        return stack1.isEmpty() && stack2.isEmpty();
+        return st1.isEmpty() && st2.isEmpty();
     }
 }
-
-/**
- * Your MyQueue object will be instantiated and called as such:
- * MyQueue obj = new MyQueue();
- * obj.push(x);
- * int param_2 = obj.pop();
- * int param_3 = obj.peek();
- * boolean param_4 = obj.empty();
- */
