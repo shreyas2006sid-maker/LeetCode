@@ -28,7 +28,7 @@ class MyCircularDeque {
         if(isFull()){
             return false;
         }
-         arr[rear]=value;
+        arr[rear]=value;
         rear=(rear+1)%capacity;
        
         count++;
