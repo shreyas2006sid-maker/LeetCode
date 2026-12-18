@@ -9,17 +9,17 @@ class MyStack {
     }
 
     public void push(int x) {
-        q.add(x);
+        q.offer(x);
 
         int size = q.size();
 
         for (int i = 0; i < size - 1; i++) {
-            q.add(q.remove());
+            q.offer(q.poll());
         }
     }
 
     public int pop() {
-        return q.remove();
+        return q.poll();
     }
 
     public int top() {
