@@ -2,9 +2,6 @@ import java.util.*;
 class MyQueue {
     Stack<Integer> stack1=new Stack<>();
     Stack<Integer> stack2=new Stack<>();
-    public MyQueue() {
-        
-    }
     
     public void push(int x) {
        while(!stack1.isEmpty()){
