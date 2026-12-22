@@ -4,7 +4,7 @@ class Solution {
         HashMap<Integer,Integer> map=new HashMap<>();
         for(int i=nums2.length-1;i>=0;i--){
             int curr=nums2[i];
-            while(!st.isEmpty() && st.peek()<=curr){
+            while(!st.isEmpty() && curr>=st.peek()){
                 st.pop();
             }
             if(st.isEmpty()){
