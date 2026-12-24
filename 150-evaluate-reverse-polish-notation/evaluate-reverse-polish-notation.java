@@ -8,8 +8,8 @@ class Solution {
                     break;
                 }
                 case "-": {
-                    int n1 = stack.pop(); // right operand (b)
-                    int n2 = stack.pop(); // left operand (a)
+                    int n1 = stack.pop(); 
+                    int n2 = stack.pop(); 
                     stack.push(n2 - n1);
                     break;
                 }
