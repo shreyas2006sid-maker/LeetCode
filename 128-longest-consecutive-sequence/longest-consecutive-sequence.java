@@ -5,14 +5,15 @@ class Solution{
         int best = 0;    
         for (int n : set) {        
             if (set.contains(n - 1)) continue;     
-              // not the start of a run        
+                   
               int cur = n, len = 1;        
               while (set.contains(cur + 1)) {          
-                // walk up the run            
+                        
                 cur++;            
                 len++;        
-                }        
-                best = Math.max(best, len);    
+                
+            }        
+            best = Math.max(best, len);    
                 
         }
                     
