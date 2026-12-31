@@ -17,16 +17,16 @@ class Solution {
         return l;
     }
     public int count(int[][] mat,int mid){
-        int i=mat.length-1;
-        int j=0;
+        int i=0;
+        int j=mat.length-1;
         int c=0;
-        while(i>=0 && j<mat.length){
-            if(mat[i][j]>mid){
-                i--;
+        while(j>=0 && i<mat.length){
+            if(mat[i][j]<=mid){
+                c+=j+1;
+                i++;
             }
             else{
-                c+=i+1;
-                j++;
+                j--;
             }
         }
         return c;
