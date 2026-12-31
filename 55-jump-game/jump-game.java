@@ -7,6 +7,7 @@ class Solution {
             }
             max=Math.max(max,i+nums[i]);
         }
+        System.out.println(max);
         return true;
     }
 }
